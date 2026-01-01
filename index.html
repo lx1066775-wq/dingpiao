@@ -1,10 +1,292 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>Zhangjiajie</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>张家界门票预订商城</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Inter", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --primary: #0f766e;
+      --secondary: #065f46;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, rgba(15,118,110,0.06), rgba(6,95,70,0.04)), var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(120deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 48px 24px 36px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      letter-spacing: 0.5px;
+    }
+
+    p.lead {
+      margin: 0;
+      font-size: 16px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(15,23,42,0.08);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: var(--secondary);
+      font-size: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(15,118,110,0.12);
+      color: var(--secondary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 10px 0 0;
+    }
+
+    .highlight {
+      background: #ecfeff;
+      border: 1px solid #cffafe;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .section-title {
+      margin: 40px 0 12px;
+      font-size: 22px;
+      color: var(--text);
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      color: var(--muted);
+    }
+
+    .table th, .table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .table th {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 0 32px;
+      font-size: 14px;
+    }
+  </style>
 </head>
 <body>
-  <h1>Zhangjiajie Ticket Platform</h1>
+  <header>
+    <div class="container">
+      <h1>张家界门票预订商城 · 业务蓝图</h1>
+      <p class="lead">覆盖天门山与张家界大峡谷玻璃桥两大核心产品，支持 2 级分销、实名制下单、时间段库存与返佣结算。</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">核心产品与订票规则</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="badge">天门山门票</div>
+        <h3>预约要求</h3>
+        <ul>
+          <li>必须提前 1 天预定：如 1 月 2 日入园，需在 1 月 1 日 23:00 前完成下单。</li>
+          <li>入园时间 08:00-16:00，按整点分 8:00-9:00 至 15:00-16:00 共 8 个时段管理库存。</li>
+          <li>每个时段设置独立库存，售罄后自动关闭该时段下单。</li>
+          <li>实名制：一笔订单可含多人，每人需姓名+身份证号。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge">玻璃桥门票</div>
+        <h3>预约要求</h3>
+        <ul>
+          <li>入园时间 08:30-15:30。</li>
+          <li>需至少提前 30 分钟下单：当天 15:00 后不可再订当日票。</li>
+          <li>当日过了可订时间自动标记为“不可订”。</li>
+          <li>实名制：一笔订单可含多人，每人需姓名+身份证号。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>下单联系人：</strong> 每个订单需填写 1 名订票人手机号码，用于接收入园短信、二维码和时间段通知。
+    </div>
+
+    <h2 class="section-title">库存与时间段策略</h2>
+    <div class="two-column">
+      <div class="card">
+        <h3>天门山时段配置</h3>
+        <table class="table">
+          <thead>
+            <tr><th>时段</th><th>示例库存</th><th>下单截止</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>08:00-09:00</td><td>120</td><td rowspan="8">前一日 23:00</td></tr>
+            <tr><td>09:00-10:00</td><td>140</td></tr>
+            <tr><td>10:00-11:00</td><td>160</td></tr>
+            <tr><td>11:00-12:00</td><td>140</td></tr>
+            <tr><td>12:00-13:00</td><td>120</td></tr>
+            <tr><td>13:00-14:00</td><td>140</td></tr>
+            <tr><td>14:00-15:00</td><td>160</td></tr>
+            <tr><td>15:00-16:00</td><td>140</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>玻璃桥当日规则</h3>
+        <ul>
+          <li>按自然日售卖，当日 15:00 后自动关闭当日票。</li>
+          <li>支持未来日期预订，库存按天管理，按“入园时段 08:30-15:30”统一放量。</li>
+          <li>入园最早可选 08:30，最晚 15:30，需在入园前 ≥ 30 分钟完成支付。</li>
+        </ul>
+        <div class="highlight">
+          <strong>放票逻辑示例：</strong> 15:30-16:00 禁止下单，当天库存在 15:00 自动冻结，状态切换为“不可订”。
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">2 级分销与返佣流程</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="badge">一级分销</div>
+        <ul>
+          <li>身份：可为客栈老板等合作商。</li>
+          <li>权限：直接按底价下单，获得上游留存佣金。</li>
+          <li>工具：专属二维码 + 专属链接，用户扫码/点击下单后，订单归属该分销。</li>
+          <li>收益：订单完成后自动结算返佣，可实时查看佣金余额。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge">二级分销</div>
+        <ul>
+          <li>由一级分销发展下级；价格体系可独立设置上浮比例或固定返佣。</li>
+          <li>支持转发一级分销的链接或自主生成子链接，订单完成后二级获得对应返佣，一级保留差价佣金。</li>
+          <li>统一实名认证与库存逻辑，防止跨渠道超售。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge">结算与对账</div>
+        <ul>
+          <li>佣金触发：订单核销/确认入园后自动结算。</li>
+          <li>对账：按产品、分销级别、日期导出对账单；支持微信/银行卡提现。</li>
+          <li>风控：异常退款、超时未入园、身份证黑名单需进入人工复核队列。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">订单提交流程</h2>
+    <div class="card">
+      <ol style="color: var(--muted); line-height: 1.7; margin: 0; padding-left: 18px;">
+        <li>选择产品与日期：展示可订日历与各时段剩余库存。</li>
+        <li>选择入园时段：天门山按时段选择，玻璃桥按当日或预约日选择。</li>
+        <li>填写实名信息：为每位游客录入姓名+身份证号；上传人脸信息（若要求）。</li>
+        <li>填写订票人联系方式：手机号用于接收短信、入园凭证与行前提醒。</li>
+        <li>提交支付：校验库存、限购和时间限制；支付成功后生成电子票与二维码。</li>
+      </ol>
+    </div>
+
+    <h2 class="section-title">后端实现要点</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="badge">产品与库存</div>
+        <ul>
+          <li>产品中心：支持按景区、日期、时间段配置票种、价格与上限。</li>
+          <li>库存服务：每个整点时段独立库存，采用乐观锁或 Lua 脚本防超卖。</li>
+          <li>时间规则校验：天门山按前一日 23:00 截止，玻璃桥按“入园前 ≥ 30 分钟”校验。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge">实名与风控</div>
+        <ul>
+          <li>实名信息：订单级聚合旅客清单，身份证 + 姓名必填，可预留人脸字段。</li>
+          <li>黑名单/频控：身份证黑名单、单证件日限购、手机号风险评分。</li>
+          <li>核销同步：与景区核验接口对接，入园后回传核销状态驱动结算。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge">分销与结算</div>
+        <ul>
+          <li>分销关系：记录扫码/链接来源，一级、二级渠道归属随订单落库。</li>
+          <li>佣金账本：订单核销后记账，支持待结算、可提现、已提现三态。</li>
+          <li>对账导出：按日期、渠道、产品维度导出明细，兼容微信/支付宝/银行卡提现。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="badge">通知与客服</div>
+        <ul>
+          <li>消息网关：短信/微信模板通知，发送入园凭证、核销提醒、退款进度。</li>
+          <li>售后工单：超时未核销、改期、退款进入客服工单，保留分销佣金追踪。</li>
+          <li>日志审计：下单、库存扣减、核销与结算全链路可追溯日志。</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 张家界门票预订商城 · 分销与实名制票务方案示意
+  </footer>
 </body>
 </html>
